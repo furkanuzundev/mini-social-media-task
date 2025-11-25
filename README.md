@@ -1,9 +1,6 @@
 # 📘 Mini Sosyal Medya API
 
 **Teknolojiler:** Node.js (Express.js) + MongoDB
-**Süre:** 3 gün
-**Platform:** GitHub (public repo, düzenli commit bekleniyor)
-
 ---
 
 ## 🎯 Amaç
