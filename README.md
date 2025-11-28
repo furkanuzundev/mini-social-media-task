@@ -1,120 +1,133 @@
-# 📘 Mini Sosyal Medya API
+# 📘 Mini Social Media API
 
-**Teknolojiler:** Node.js (Express.js) + MongoDB
+## Teknolojiler
+- Node.js (Express.js)
+- MongoDB (Mongoose)
+- JWT Authentication
+- Bcrypt
+- Express middleware (CORS, Morgan)
+
+## Kurulum
+
+1. Depoyu klonlayın:
+```bash
+git clone https://github.com/furkanuzundev/mini-social-media-task.git
+```
+
+2. Proje dizinine gidin:
+```bash
+cd mini-social-media-task
+```
+
+3. Bağımlılıkları yükleyin:
+```bash
+npm install
+```
+
+4. `.env` dosyasını oluşturun ve içine:
+```
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+5. Sunucuyu başlatın:
+```bash
+npm run dev
+```
+
+Sunucu `http://localhost:5000` üzerinde çalışacaktır.
+
 ---
 
-## 🎯 Amaç
-
-Express ve MongoDB kullanarak temel CRUD işlemleri, kullanıcı yönetimi ve JWT kimlik doğrulamasını göstermek.
-
----
-
-## 🚀 Genel Özellikler
-
-* Kullanıcı kayıt & giriş
-* Gönderi oluşturma, listeleme, güncelleme, silme
-* Gönderilere yorum ekleme
-* JWT ile koruma
-
----
-
-## 📂 Endpointler
+## 📂 Endpoint Listesi
 
 ### Auth
 
-| Method | Route       | Açıklama                 |
-| ------ | ----------- | ------------------------ |
-| `POST` | `/register` | Yeni kullanıcı oluşturur |
-| `POST` | `/login`    | Giriş yapar, JWT döner   |
-
----
-
-### Posts
-
-| Method   | Route        | Açıklama                                |
-| -------- | ------------ | --------------------------------------- |
-| `GET`    | `/posts`     | Tüm gönderileri getir                   |
-| `POST`   | `/posts`     | Yeni gönderi oluştur (giriş gerektirir) |
-| `PUT`    | `/posts/:id` | Gönderiyi güncelle (sadece sahibi)      |
-| `DELETE` | `/posts/:id` | Gönderiyi sil (sadece sahibi)           |
-
-Gönderi örneği:
-
-```json
-{
-  "text": "Bugün kod yazmaya başladım ☕"
-}
-```
-
----
-
-### Comments
-
-| Method | Route                 | Açıklama                           |
-| ------ | --------------------- | ---------------------------------- |
-| `GET`  | `/posts/:id/comments` | Gönderiye ait yorumları getir      |
-| `POST` | `/posts/:id/comments` | Yeni yorum ekle (giriş gerektirir) |
-
-Yorum örneği:
-
-```json
-{
-  "content": "Çok iyi gidiyorsun 👍"
-}
-```
-
----
-
-## 🧱 Veri Modelleri
-
-### User
-
-```js
-{
-  username: String,
-  email: String,
-  password: String // bcrypt ile hash
-}
-```
+| Method | Endpoint            | Açıklama           |
+|--------|---------------------|------------------|
+| `POST` | `/api/auth/register`| Kullanıcı kaydı  |
+| `POST` | `/api/auth/login`   | Kullanıcı girişi |
 
 ### Post
 
-```js
-{
-  author: ObjectId, // User referansı
-  text: String,
-  createdAt: Date
-}
-```
+| Method   | Endpoint         | Açıklama                 | Yetki |
+|----------|------------------|--------------------------|-------|
+| `POST`   | `/api/posts`     | Yeni post oluştur        | Evet  |
+| `GET`    | `/api/posts `    | Tüm postları listele     | Hayır |
+| `PUT`    | `/api/posts/:id` | Post güncelle            | Evet  |
+| `DELETE` | `/api/posts/:id` | Post sil                 | Evet  |
 
 ### Comment
 
-```js
+| Method   | Endpoint                | Açıklama                       | Yetki |
+|----------|-------------------------|--------------------------------|-------|
+| `POST`   | `/api/comments `        | Yorum oluştur                  | Evet  |
+| `GET`    | `/api/comments/:postId` | Bir postun yorumlarını listele | Evet  |
+| `DELETE` | `/api/comments/:id`     | Yorum sil                      | Evet  |
+
+---
+
+## Örnek İstekler
+
+### 1. Kayıt
+```http
+POST /api/auth/register
+Content-Type: application/json
+
 {
-  post: ObjectId,   // Post referansı
-  author: ObjectId, // User referansı
-  content: String,
-  createdAt: Date
+  "username": "testuser",
+  "email": "test@test.com",
+  "password": "123456"
 }
 ```
 
----
+### 2. Giriş
+```http
+POST /api/auth/login
+Content-Type: application/json
 
-## 🔐 Kurallar
+{
+  "email": "test@test.com",
+  "password": "123456"
+}
+```
 
-* Giriş yapılmadan sadece `GET /posts` kullanılabilir.
-* Diğer tüm işlemler JWT token ile korunmalıdır.
-* Parolalar `bcrypt` ile hashlenmelidir.
+### 3. Post Oluşturma
+```http
+POST /api/posts
+Authorization: Bearer <token>
+Content-Type: application/json
 
----
+{
+  "title": "Test Postu",
+  "content": "Bu bir test postudur."
+}
+```
 
-## 🧰 Teknik Gereklilikler
+### 4. Post Listeleme
+```http
+GET /api/posts
+```
 
-* `.env` dosyasıyla yapılandırma
-* Global error handler
-* `async/await` kullanımı
-* `README.md` içermeli:
+### 5. Yorum Yapma
+```http
+POST /api/comments
+Authorization: Bearer <token>
+Content-Type: application/json
 
-  * Kurulum adımları
-  * Endpoint listesi
-  * Örnek istekler
+{
+  "postId": "6929a782ec1e354a83367c73",
+  "content": "Bu bir test yorumudur."
+}
+```
+
+### 6. Yorumları Listeleme
+```http
+GET /api/comments/6929a782ec1e354a83367c73
+Authorization: Bearer <token>
+```
+
+### 7. Yorum Silme
+```http
+DELETE /api/comments/6929aba7ec1e354a83367c85
+Authorization: Bearer <token>

@@ -1,0 +1,35 @@
+{
+  "name": "mini-social-media-task",
+  "version": "1.0.0",
+  "description": "**Teknolojiler:** Node.js (Express.js) + MongoDB\r ---",
+  "main": "index.js",
+  "scripts": {
+  "start": "node src/server.js",
+  "dev": "nodemon src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/furkanuzundev/mini-social-media-task.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/furkanuzundev/mini-social-media-task/issues"
+  },
+  "homepage": "https://github.com/furkanuzundev/mini-social-media-task#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-async-errors": "^3.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.0.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
